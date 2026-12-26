@@ -14,3 +14,4 @@ new_sqlite_classes = ["Lobby"]
 [[routes]]
 pattern = "modelmayhem.netroverthq.com/api/*"
 zone_name = "netroverthq.com"
+# Workers Builds connected
