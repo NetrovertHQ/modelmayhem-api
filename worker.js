@@ -82,7 +82,7 @@ const KIND_RULES = {
 const GLOBAL_HIT_GAP_MS = 200;
 const RANGE_SLACK_X = 0.9, RANGE_SLACK_Z = 0.65, RANGE_SLACK_Y = 0.5;
 const ATTACKER_STATE_FRESH_MS = 1000;
-const DEFENDER_STATE_FRESH_MS = 5000; // hidden-tab timers throttle to ~1s; 2s rejected legit hits on backgrounded defenders
+const DEFENDER_STATE_FRESH_MS = 10000; // backgrounded/starved defender tabs: heartbeat is timer-throttled and a software-GL frame can exceed 1s; range still validated vs last known pos // hidden-tab timers throttle to ~1s; 2s rejected legit hits on backgrounded defenders
 const ACT_EVIDENCE_MS = 800;    // light/heavy act seen in recent state
 const CAST_EVIDENCE_MS = 2500;  // paid special cast -> projectile hit
 // One swing/cast = one hit: evidence is consumed by an accepted hit and
