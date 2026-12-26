@@ -82,7 +82,7 @@ const KIND_RULES = {
 const GLOBAL_HIT_GAP_MS = 200;
 const RANGE_SLACK_X = 0.9, RANGE_SLACK_Z = 0.65, RANGE_SLACK_Y = 0.5;
 const ATTACKER_STATE_FRESH_MS = 1000;
-const DEFENDER_STATE_FRESH_MS = 2000;
+const DEFENDER_STATE_FRESH_MS = 5000; // hidden-tab timers throttle to ~1s; 2s rejected legit hits on backgrounded defenders
 const ACT_EVIDENCE_MS = 800;    // light/heavy act seen in recent state
 const CAST_EVIDENCE_MS = 2500;  // paid special cast -> projectile hit
 // One swing/cast = one hit: evidence is consumed by an accepted hit and
@@ -711,7 +711,7 @@ export class Lobby {
         hp: r2(s.hp ?? baseHp(s.model)), // server hp, not claimed
         compute: r2(s.compute ?? 20),
         round: s.round || 1, phase: s.phase,
-        tl: Math.max(0, r2(((s.roundEndsAt || now) - now) / 1000)),
+        tl: Math.min(99, Math.max(0, r2(((s.roundEndsAt || now) - now) / 1000))), // never display >99 during intro
       });
     }
     if (evolved) {
